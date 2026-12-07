@@ -1,0 +1,36 @@
+<main>
+  <h1>ProcureScale — Purchase Requisitions</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>PR #</th>
+        <th>Title</th>
+        <th>Department</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (pr of prs(); track pr.id) {
+        <tr>
+          <td>{{ pr.requisition_number }}</td>
+          <td>{{ pr.title }}</td>
+          <td>{{ pr.department }}</td>
+          <td>{{ pr.amount | currency: 'INR' }}</td>
+          <td>{{ pr.status }}</td>
+          <td>{{ pr.created_at | date: 'medium' }}</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6">No purchase requisitions yet.</td></tr>
+      }
+    </tbody>
+  </table>
+
+  <nav class="pager">
+    <button (click)="prevPage()" [disabled]="!hasPrev()">‹ Prev</button>
+    <span>Page {{ page() }} of {{ totalPages() }} · {{ total() }} PRs</span>
+    <button (click)="nextPage()" [disabled]="!hasNext()">Next ›</button>
+  </nav>
+</main>
